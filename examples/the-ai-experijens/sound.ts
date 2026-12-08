@@ -1,4 +1,6 @@
 // Sound as code on one AudioContext, no audio files: the pattern of examples/present/systems/sound.ts.
+import { valueOf } from "./settings";
+
 const MUTE_KEY = "the-ai-experijens-muted";
 
 /** What the tests read: the last effect played, and whether M muted everything. */
@@ -137,6 +139,7 @@ export function music(atBar: boolean) {
   if (wanted === tune) return;
   bus?.disconnect();
   bus = audio.createGain();
+  bus.gain.value = valueOf("music");
   bus.connect(master);
   tune = wanted;
   next = 0;

@@ -182,15 +182,20 @@ type Scenes = { game?: { scene: { getScene(key: string): unknown; isActive(key: 
 export const running = (page: Page, key: "title" | "office") =>
   page.waitForFunction((key) => (window as unknown as Scenes).game?.scene.isActive(key), key);
 
-/** The title's lines: its name, and this browser's best, `null` while none is kept. */
+/** The title's lines: its name, this browser's best, `null` while none is kept, and the settings rows. */
 export const titleView = (page: Page) =>
   page.evaluate(() => {
     type Line = { text: string; visible: boolean };
-    const { name, best } = (window as unknown as Scenes).game!.scene.getScene("title") as {
+    const { name, best, options } = (window as unknown as Scenes).game!.scene.getScene("title") as {
       name: Line;
       best: Line;
+      options: Line[];
     };
-    return { name: name.text, best: best.visible ? best.text : null };
+    return {
+      name: name.text,
+      best: best.visible ? best.text : null,
+      options: options.map((each) => each.text),
+    };
   });
 
 /** Opens the game, with `seed` fixing the order of myths and comebacks, and waits for the title. */

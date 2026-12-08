@@ -13,6 +13,7 @@ import { bakePeople } from "./people";
 import { STAFF, type Post } from "./staff";
 import { AMBER, DUSK, FLOOR_COUNT, floorTop, HEIGHT, RED, SPLIT_X, WIDTH, WORLD_WIDTH } from "./place";
 import { Scorecard } from "./scorecard";
+import { valueOf } from "./settings";
 import { TEXT } from "./text";
 import { Title } from "./title";
 import { jukebox, music, sfx, toggleMute } from "./sound";
@@ -21,8 +22,6 @@ const SPEED = 60;
 const HALF_HERO = 16;
 const TALK_RANGE = 40;
 const VERDICT = { won: "Fine, you win this one.", lost: "Ha! Come back when you know more." };
-/** How long his comeback shows before the opponent answers: the next myth, or the final line. */
-const REPLY_DELAY = 1200;
 /** How long the final line stays after the duel closes. */
 const LAST_WORD = 2000;
 /** The narrator's tabloid headline after the final line, at most 38 letters to a line, two lines. */
@@ -151,7 +150,8 @@ class Office extends Phaser.Scene {
     this.panel.colour(myth.right, AMBER);
     this.showScore();
     this.speech.say(this.hero, myth.comebacks[this.highlight]);
-    this.speech.after(REPLY_DELAY, () => this.respond());
+    // How long his comeback shows before the opponent answers: the text speed set on the title.
+    this.speech.after(valueOf("speed"), () => this.respond());
   }
 
   /** The opponent answers his comeback: with the next myth, or by ending the duel. Space after a comeback hurries it. */
