@@ -1,5 +1,5 @@
 import { expect, test, type Page } from "@playwright/test";
-import { start } from "./play";
+import { certificate, start } from "./play";
 
 // Frame-time probe for this page, after tests/perf.spec.ts, whose header says what it measures and why. The hero
 // walks from the open space into the kitchen, so the whole ground floor scrolls past. Phaser's work, from its prestep to its
@@ -65,6 +65,21 @@ test("the building scrolls past within the frame budget", async ({ page }) => {
   expect(percentile(work, 0.95), "p95 of Phaser's work per frame").toBeLessThan(16.7);
   // SwiftShader renders on the CPU, so there only a stall fails.
   expect(percentile(gaps, 0.95), `p95 frame time on ${renderer}`).toBeLessThan(swiftShader ? 100 : 25);
+});
+
+// A passed certificate, opened at once instead of after twelve duels, holds the frame budget while its confetti falls.
+test("a passed certificate stays within the frame budget", async ({ page }) => {
+  await page.evaluate(() => {
+    const { game } = window as unknown as { game: Probed };
+    const { scorecard } = game.scene.getScene("office") as { scorecard: { certify(score: object): void } };
+    scorecard.certify({ you: 3, them: 0, learned: [], right: 45, picks: 45 });
+  });
+  const { renderer, work } = await probe(page, 180);
+  expect((await certificate(page)).confetti, "confetti fell while the probe ran").toBe(true);
+  console.log(
+    `renderer ${renderer}: certificate, Phaser work median ${percentile(work, 0.5).toFixed(2)} ms, p95 ${percentile(work, 0.95).toFixed(2)} ms`,
+  );
+  expect(percentile(work, 0.95), "p95 of Phaser's work per frame").toBeLessThan(16.7);
 });
 
 // The probe's control: 22 ms of busy work in every 10th frame must break both limits, or the test above could

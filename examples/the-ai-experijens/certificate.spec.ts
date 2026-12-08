@@ -15,5 +15,6 @@ test("exactly 80% does not pass and ranks lower, below a better best kept from b
     verdict: "NOT PASSED",
     title: "PROMPT ENGINEER",
     best: "Best 90%, AI Lead",
+    confetti: false,
   });
 });

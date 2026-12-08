@@ -61,15 +61,20 @@ export const view = (page: Page) =>
     };
   });
 
-/** The certificate's lines tests read, each `undefined` until the game is won. */
+/** The certificate's lines tests read, each `undefined` until the game is won, and whether its confetti falls. */
 export const certificate = (page: Page) =>
   page.evaluate(() => {
     const { game } = window as unknown as { game: { scene: { getScene(key: string): unknown } } };
     type Line = { text: string } | null;
     const { scorecard } = game.scene.getScene("office") as {
-      scorecard: { title: Line; best: Line; verdict: Line };
+      scorecard: { title: Line; best: Line; verdict: Line; confetti: { emitting: boolean } | null };
     };
-    return { title: scorecard.title?.text, best: scorecard.best?.text, verdict: scorecard.verdict?.text };
+    return {
+      title: scorecard.title?.text,
+      best: scorecard.best?.text,
+      verdict: scorecard.verdict?.text,
+      confetti: scorecard.confetti?.emitting ?? false,
+    };
   });
 
 export const walk = async (page: Page, key: "ArrowLeft" | "ArrowRight", arrived: (x: number) => boolean) => {

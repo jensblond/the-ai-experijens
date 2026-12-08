@@ -52,6 +52,7 @@ test("autopilot: everyone opens their own chat, each boss only after their floor
     verdict: "PASSED",
     title: "AI CONSULTANT",
     best: "Best 100%, AI Consultant",
+    confetti: true,
   });
   expect(await pushRight(page)).toBe(0);
   // Space reloads the page, so the title reads the best back from storage.
