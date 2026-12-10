@@ -1,18 +1,18 @@
 import type { Floor } from "./duel";
 
-// TODO(Jens): drafts. Floor 1, the open space and the kitchen: everyday myths, and the VP who repeats them.
+// TODO(Jens): drafts. Floor 1, the open space and the kitchen: everyday myths, AI slop, AI fatigue and Copilot, and the VP who repeats them.
 export const FLOOR_1: Floor = {
   colleagues: [
     {
       name: "Birte",
       myths: [
         {
-          myth: "AI just guesses the next word. It can't really do anything.",
+          myth: "The AI wrote my report in ten seconds. Nobody needs to read it.",
           comebacks: [
-            "So do you, and you still got hired.",
-            "True. Let's go back to fax machines.",
-            "It's magic. Nobody knows how.",
-            "Guessing well is called a skill.",
+            "Speed reading is a lost art anyway.",
+            "Print it. Nobody reads paper either.",
+            "Ten seconds? Mine took nine.",
+            "If you didn't read it, why should we?",
           ],
           right: 3,
         },
@@ -37,12 +37,12 @@ export const FLOOR_1: Floor = {
           right: 0,
         },
         {
-          myth: "AI is only for nerds. Normal people can't use it.",
+          myth: "I'm so tired of AI. Every tool grew a chatbot overnight.",
           comebacks: [
-            "Right. Keep it away from Marketing.",
-            "You need a hoodie and three monitors.",
-            "If you can ask, you can prompt.",
-            "Normal people? Name one in this room.",
+            "Get a chatbot for your fatigue.",
+            "Move to a cave. The Wi-Fi is bad.",
+            "Turn off what doesn't help you.",
+            "Tired is the new productive.",
           ],
           right: 2,
         },
@@ -62,22 +62,22 @@ export const FLOOR_1: Floor = {
           right: 0,
         },
         {
-          myth: "The AI remembers everything I ever told it.",
+          myth: "Copilot is in Outlook now, so my inbox answers itself.",
           comebacks: [
-            "Only on the elephant plan.",
-            "Yes, and it tells your manager.",
-            "Each chat starts blank unless saved.",
-            "Only the embarrassing parts.",
+            "Great. Let it go to my meetings too.",
+            "Inboxes died when Copilot came.",
+            "It drafts. You still hit send.",
+            "It replies in emoji. Very modern.",
           ],
           right: 2,
         },
         {
-          myth: "If I say please, the AI works harder.",
+          myth: "Copilot read our whole SharePoint. Now it knows the truth.",
           comebacks: [
-            "It does. It joined a union.",
-            "Try threats. Works on the printer.",
-            "Only in German, oddly.",
-            "Manners help. Clear asks help more.",
+            "SharePoint is a myth, like Atlantis.",
+            "Truth is a premium feature.",
+            "It found my old diet plan. Rude.",
+            "It knows the mess we filed there.",
           ],
           right: 3,
         },
@@ -107,22 +107,22 @@ export const FLOOR_1: Floor = {
           right: 0,
         },
         {
-          myth: "AI is a black box. Nobody can check what it does.",
+          myth: "A video of our CEO dancing went viral. It must be real.",
           comebacks: [
-            "So is the coffee machine. We cope.",
-            "Then test it, like any black box.",
-            "Open it. There's a tiny intern.",
-            "Boxes can't be checked. Physics.",
+            "He dances every Friday. Seen it.",
+            "Check the source before you share.",
+            "Viral means verified. Everyone knows.",
+            "Only if he wore the red shoes.",
           ],
           right: 1,
         },
         {
-          myth: "AI understands feelings. It told me it cares.",
+          myth: "This AI browser add-on is free, so it must be safe.",
           comebacks: [
-            "It does. It cried at your slides.",
-            "Only for premium users.",
-            "It writes caring. It feels nothing.",
-            "Feelings are just big numbers.",
+            "Free means it loves us.",
+            "Add-ons are checked by the browser.",
+            "Free tools pay with your data.",
+            "Safe as a password on a sticky note.",
           ],
           right: 2,
         },
@@ -145,40 +145,40 @@ export const FLOOR_1: Floor = {
       {
         myth: "Our new AI is never wrong. I asked it myself.",
         comebacks: [
-          "It never lies. It read the internet.",
-          "Guessing well is called a skill.",
+          "Never wrong, like your forecasts.",
+          "Wrong is just a different right.",
           "Then check it, like any colleague.",
-          "Same goes for the canteen menu.",
+          "It apologises, so it's fine.",
         ],
         right: 2,
       },
       {
-        myth: "The AI does everyone's job now. Fire them all.",
+        myth: "Use AI for every memo. More memos, more impact!",
         comebacks: [
-          "It takes tasks, not whole jobs.",
-          "No, robots are far too lazy.",
-          "Excel was cheating once, too.",
-          "Yours first, if you keep saying that.",
+          "If you didn't read it, why should we?",
+          "Quantity is quality. Ask any buffet.",
+          "Memos are read by no one anyway.",
+          "Ten memos a day keep audits away.",
         ],
         right: 0,
       },
       {
         myth: "Paste the whole client list in. It's private.",
         comebacks: [
-          "It knows the web, not our CRM.",
-          "It goes by fax to California.",
-          "Prompts are drafts. Iterate.",
+          "Private, like a postcard.",
+          "Clients want to be in AI anyway.",
+          "Paste it twice. More context.",
           "Check the data settings first.",
         ],
         right: 3,
       },
       {
-        myth: "I wrote the perfect prompt. We're done here.",
+        myth: "Copilot answers my emails now. I've stopped reading them.",
         comebacks: [
-          "Manners help. Clear asks help more.",
-          "Prompts are drafts. Iterate.",
-          "If you can ask, you can prompt.",
-          "I sell that prompt. Ten euros.",
+          "Reading is for interns anyway.",
+          "It drafts. You still hit send.",
+          "Great. I'll stop writing mine.",
+          "Your emails always were automated.",
         ],
         right: 1,
       },

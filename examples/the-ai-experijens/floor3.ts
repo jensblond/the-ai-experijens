@@ -1,6 +1,6 @@
 import type { Floor } from "./duel";
 
-// TODO(Jens): drafts. Floor 3, the board room and the bar: money, law and strategy myths, and the CEO.
+// TODO(Jens): drafts. Floor 3, the board room and the bar: money, law and strategy myths, tokenomics and open-weight models, and the CEO.
 export const FLOOR_3: Floor = {
   colleagues: [
     {
@@ -17,12 +17,12 @@ export const FLOOR_3: Floor = {
           right: 1,
         },
         {
-          myth: "AI will save us millions by the second quarter.",
+          myth: "Longer prompts are better. Tokens are cheap anyway.",
           comebacks: [
-            "Savings come from changed work.",
-            "Millions? Make it billions.",
-            "Only if we fire the AI too.",
-            "Saved in a spreadsheet, at least.",
+            "Cheap times millions is a budget.",
+            "Tokens grow on trees in Iowa.",
+            "Write it in French. Fewer tokens.",
+            "Long prompts show that we care.",
           ],
           right: 0,
         },
@@ -37,12 +37,12 @@ export const FLOOR_3: Floor = {
           right: 2,
         },
         {
-          myth: "Its numbers come from a computer, so they're exact.",
+          myth: "Use the biggest model for everything. Cost is cost.",
           comebacks: [
-            "Computers can't count. Known fact.",
-            "Exact to three wrong decimals.",
-            "Then let it do the audit.",
-            "It writes numbers. Check the sums.",
+            "Big model, big bonus. Simple.",
+            "Cost is just a feeling.",
+            "Only the CEO gets the big one.",
+            "Small jobs, small models. Big savings.",
           ],
           right: 3,
         },
@@ -52,12 +52,12 @@ export const FLOOR_3: Floor = {
       name: "Jannik",
       myths: [
         {
-          myth: "AI is illegal here. The law bans it.",
+          myth: "Our AI tool is certified, so the data rules don't apply.",
           comebacks: [
-            "Only on Sundays, like mowing.",
-            "The law sets rules, not a ban.",
-            "Banned since the fax lobby won.",
-            "Only if you print the output.",
+            "Certified means above the law.",
+            "Rules apply. Certificates help.",
+            "Rules are for tools without stickers.",
+            "Only if the auditor is human.",
           ],
           right: 1,
         },
@@ -72,12 +72,12 @@ export const FLOOR_3: Floor = {
           right: 0,
         },
         {
-          myth: "AI is neutral. Computers have no opinions.",
+          myth: "Open-weight models are a security risk. Ban them.",
           comebacks: [
-            "Mine hates Mondays. Proven.",
-            "Neutral as a football fan.",
-            "It learned from us. Bias included.",
-            "Opinions cost extra tokens.",
+            "Weights are heavy. Bad for the floor.",
+            "Ban maths too. It's open.",
+            "Run them here. Data never leaves.",
+            "Only closed doors are safe.",
           ],
           right: 2,
         },
@@ -107,12 +107,12 @@ export const FLOOR_3: Floor = {
           right: 0,
         },
         {
-          myth: "Our rivals can never copy our prompts.",
+          myth: "Open-weight models are toys. Serious firms pay for closed ones.",
           comebacks: [
-            "We wrote them in Latin. Safe.",
-            "Prompts copy. Your data doesn't.",
-            "Prompts are patented. Probably.",
-            "Our rivals can't read. Relax.",
+            "Paying more means we're serious.",
+            "Many run fine at a tenth the cost.",
+            "Toys are great for team building.",
+            "Closed models come with a tie.",
           ],
           right: 1,
         },
@@ -127,12 +127,12 @@ export const FLOOR_3: Floor = {
           right: 2,
         },
         {
-          myth: "The AI made our slides, so the strategy is done.",
+          myth: "Token prices fall every year, so our AI bill will too.",
           comebacks: [
-            "Slides are strategy. Always were.",
-            "Add a slide about the slides.",
-            "Print them. Paper is serious.",
-            "Pretty slides aren't a decision.",
+            "Prices fall, so we can wait. Smart.",
+            "Bills are a state of mind.",
+            "Pay in tokens. Very modern.",
+            "Usage grows faster. Budget it.",
           ],
           right: 3,
         },
@@ -145,40 +145,40 @@ export const FLOOR_3: Floor = {
       {
         myth: "The chatbot is free, so AI costs us nothing.",
         comebacks: [
-          "Savings come from changed work.",
+          "Free means the board approved it.",
           "Tokens are billed. Watch the meter.",
-          "Free like the office coffee.",
-          "It writes numbers. Check the sums.",
+          "Nothing is cheaper than nothing.",
+          "It's paid in likes. Very social.",
         ],
         right: 1,
       },
       {
         myth: "Let the AI decide. Then nobody gets the blame.",
         comebacks: [
-          "The law sets rules, not a ban.",
-          "Blame the server room.",
+          "Blame works by email now.",
+          "The AI signs with a smiley.",
           "Someone signs. Usually you.",
-          "It learned from us. Bias included.",
+          "Nobody is to blame. Ever. Bliss.",
         ],
         right: 2,
       },
       {
-        myth: "One big launch, one press release, AI done.",
+        myth: "Our AI bill doubled? Just buy more tokens in bulk.",
         comebacks: [
-          "Strategy is many small experiments.",
-          "Pretty slides aren't a decision.",
-          "With fireworks, ideally.",
-          "Unused licences are a donation.",
+          "Small jobs, small models. Big savings.",
+          "Bulk tokens come with a free mug.",
+          "Doubled is just twice as good.",
+          "Send the bill to the board room.",
         ],
         right: 0,
       },
       {
-        myth: "We wait until AI is perfect. Then we lead.",
+        myth: "Closed models only. Open weights are for hobbyists.",
         comebacks: [
-          "Prompts copy. Your data doesn't.",
-          "Online isn't the same as licensed.",
-          "Smart. Let others make mistakes.",
-          "It's never finished. Start small.",
+          "Hobbies are banned at this level.",
+          "Weights belong in the gym.",
+          "Closed is safer. It has a lid.",
+          "Many run fine at a tenth the cost.",
         ],
         right: 3,
       },

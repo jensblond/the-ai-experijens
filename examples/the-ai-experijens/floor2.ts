@@ -1,6 +1,6 @@
 import type { Floor } from "./duel";
 
-// TODO(Jens): drafts. Floor 2, the meeting room and the dev lab: product and tech myths, and the CPTO.
+// TODO(Jens): drafts. Floor 2, the meeting room and the dev lab: product and tech myths, Claude, Opencode and security, and the CPTO.
 export const FLOOR_2: Floor = {
   colleagues: [
     {
@@ -17,22 +17,22 @@ export const FLOOR_2: Floor = {
           right: 0,
         },
         {
-          myth: "Bigger model, better answers. Always.",
+          myth: "Claude Code is just autocomplete with a fancy name.",
           comebacks: [
-            "And a bigger desk makes you smarter.",
-            "Small and tuned often beats big.",
-            "Only if you buy it in XXL.",
-            "True. Size is all that matters.",
+            "Fancy names cost extra. Obviously.",
+            "It runs the tests too. Watch it.",
+            "Autocomplete with a law degree.",
+            "It's a paperclip with a gym card.",
           ],
           right: 1,
         },
         {
-          myth: "AI can't do maths. It failed my sum.",
+          myth: "Opencode is open source, so it can't be any good.",
           comebacks: [
-            "Neither can you, and you do budgets.",
-            "Maths is for calculators. Use one.",
-            "Give it a calculator tool.",
-            "It was right. Your sum was wrong.",
+            "Good code costs money. Always.",
+            "Open means anyone can break it.",
+            "Linux would like a word.",
+            "It's only good on weekends.",
           ],
           right: 2,
         },
@@ -62,22 +62,22 @@ export const FLOOR_2: Floor = {
           right: 0,
         },
         {
-          myth: "AI can't be creative. It only copies.",
+          myth: "The AI only reads the web page. It can't be tricked.",
           comebacks: [
-            "Like every agency. Fair point.",
-            "It remixes. So did every band.",
-            "Creativity was invented in 1987.",
-            "It copies only the good parts.",
+            "Web pages are always polite.",
+            "Pages can hide orders for it.",
+            "It reads in safe mode. I think.",
+            "Tricks only work on interns.",
           ],
           right: 1,
         },
         {
-          myth: "The AI said our design is great. Let's ship it.",
+          myth: "Claude can't see our wiki, so it's useless for real work.",
           comebacks: [
-            "Then it's art. Frame it.",
-            "It also loves Comic Sans.",
-            "It agrees with all. Ask users.",
-            "Ship it twice, to be sure.",
+            "Real work needs a fax anyway.",
+            "It reads the wiki at night.",
+            "Give it tools and our docs.",
+            "Useless, like the coffee machine.",
           ],
           right: 2,
         },
@@ -107,24 +107,24 @@ export const FLOOR_2: Floor = {
           right: 2,
         },
         {
-          myth: "It answered right once, so it's always right.",
+          myth: "I put the API key in the prompt. Only the AI sees it.",
           comebacks: [
-            "A coin came up heads. Always will.",
-            "Run it a hundred times, then talk.",
-            "Once is a pattern. Twice is science.",
-            "Correct. Retire the test team.",
-          ],
-          right: 1,
-        },
-        {
-          myth: "Hallucinations get fixed in the next version.",
-          comebacks: [
-            "Next version, next year, next life.",
-            "They're features. Bill them.",
-            "Only if we ask really nicely.",
-            "Design for them. Check the output.",
+            "The AI never tells. It's discreet.",
+            "Write it in capitals. Then it's safe.",
+            "Keys can't leak if you hum.",
+            "Keys go in a vault, not a chat.",
           ],
           right: 3,
+        },
+        {
+          myth: "The coding agent asked to run rm -rf. I said yes to all.",
+          comebacks: [
+            "Yes to all saves so much time.",
+            "Read each command before you approve.",
+            "It knows best. It wrote rm.",
+            "Fresh disk, fresh start. Nice.",
+          ],
+          right: 1,
         },
         {
           myth: "Agents can run on their own. Nobody needs to watch.",
@@ -143,12 +143,12 @@ export const FLOOR_2: Floor = {
     name: "Dagmar",
     myths: [
       {
-        myth: "Put AI on every screen by Friday. Users love it.",
+        myth: "Coding agents? Fancy autocomplete. Cancel the licences.",
         comebacks: [
-          "Sparkles. Put sparkles on it.",
-          "Small and tuned often beats big.",
-          "Users love solved problems.",
-          "Rent one first. Build if it hurts.",
+          "Cancel coffee too. Fancy water.",
+          "Autocomplete wrote my last memo.",
+          "It runs the tests too. Watch it.",
+          "Licences cost more than people.",
         ],
         right: 2,
       },
@@ -156,29 +156,29 @@ export const FLOOR_2: Floor = {
         myth: "The demo was flawless. Release it today.",
         comebacks: [
           "A demo is one lucky run. Measure.",
-          "Give it a calculator tool.",
-          "Demos never lie. Ask any salesman.",
-          "It agrees with all. Ask users.",
+          "Flawless demos ship themselves.",
+          "Release it, then write the docs.",
+          "Today? Make it yesterday.",
         ],
         right: 0,
       },
       {
         myth: "Let the agents push straight to production.",
         comebacks: [
-          "Unread code is tomorrow's outage.",
+          "Push faster. Production loves it.",
           "Give them limits and a log.",
-          "Watching is micromanagement.",
-          "Then let it write the tests first.",
+          "Agents never break prod on Friday.",
+          "Let them merge each other's work.",
         ],
         right: 1,
       },
       {
-        myth: "We train our own giant model. Budget: yes.",
+        myth: "Wire the chatbot to every web page. What could go wrong?",
         comebacks: [
-          "Run it a hundred times, then talk.",
-          "It remixes. So did every band.",
-          "Only if it has our logo on it.",
-          "Rent one first. Build if it hurts.",
+          "Nothing. Web pages are friendly.",
+          "Only Mondays go wrong.",
+          "It wears a helmet. Totally safe.",
+          "Pages can hide orders for it.",
         ],
         right: 3,
       },
