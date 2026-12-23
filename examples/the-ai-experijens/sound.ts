@@ -1,4 +1,4 @@
-// Sound as code on one AudioContext, no audio files: the pattern of examples/present/systems/sound.ts.
+// Sound as code on one AudioContext, no audio files.
 import { valueOf } from "./settings";
 
 const MUTE_KEY = "the-ai-experijens-muted";

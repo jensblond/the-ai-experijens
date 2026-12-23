@@ -16,4 +16,4 @@ topic; read `v3-to-v4-migration` when you are unsure an API still exists. Topics
 APIs that no longer exist.
 
 Phaser 4.2.1 runs a frame's key events again with each new key event: a key handler that flips or
-counts something takes each event once, as `onKey` in `examples/present/systems/keys.ts` does.
+counts something takes each event once, as `onKey` in `examples/the-ai-experijens/keys.ts` does.

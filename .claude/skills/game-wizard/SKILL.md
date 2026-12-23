@@ -26,7 +26,7 @@ Ask in one message, with an example answer for each so a short reply is enough:
 6. How often do you work with a coding agent such as Claude Code or Codex: never, now and then, or
    every day?
 
-Where the person answers "no idea" or "surprise me", take the defaults and say so: the example's
+Where the person answers "no idea" or "surprise me", take the defaults and say so: a
 platformer as the loved game, cosy, two evenings, solo, keyboard, never. Done when every question has an
 answer or a named default.
 
@@ -72,8 +72,7 @@ The board crosses three columns. Use these ingredients, plus any your research f
 Then pitch three to five games. Each pitch has: a title, one sentence (who you play, what you do,
 how you win), its genre × mechanic × twist, three reference games with their URLs and what
 to steal, three mechanics from [mechanics.md](mechanics.md) with their size and the one you
-recommend, and "after one evening you can play: ..." in one sentence. One pitch stays close to the
-example (`/examples/present/`, a one-level platformer) because its code is a ready reference. Mix
+recommend, and "after one evening you can play: ..." in one sentence. Mix
 at least one pitch from outside the person's favourite genre. Done when every pitch has all six
 parts.
 
@@ -113,8 +112,7 @@ says to delete, and write `GAME.md` there from the template. The quest plan has 
   inside the count.
 - Each quest names what the player sees and a "Done when" a screenshot or a test can check.
 - Each mechanic added after the core loop is its own quest, an L mechanic two or three, with a test
-  in its "Done when". Its line carries the rules and source link from `mechanics.md`, and the hook
-  where the game shares the example's genre.
+  in its "Done when". Its line carries the rules and source link from `mechanics.md`.
 
 ```markdown
 # <Game title>
@@ -139,8 +137,7 @@ Built by <who> on <n> evenings. Input: <keyboard / touch / both>. Works with a c
 
 ## Art direction
 
-<Palette (three to six colours), sprite size, mood, sound. Canvas: the 320x180 of `main.ts`
-unless the person wants the example's (CLAUDE.md "Art and sound"). Drawn in code or own work, CC0
+<Palette (three to six colours), sprite size, mood, sound. Canvas: the 320x180 of `main.ts`. Drawn in code or own work, CC0
 otherwise; nothing taken from the reference games.>
 
 ## Not in v1

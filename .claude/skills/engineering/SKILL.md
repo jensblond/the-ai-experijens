@@ -8,7 +8,7 @@ description: >-
 
 # Engineering
 
-Architecture docs (`CLAUDE.md`, the rules, `docs/example-architecture.md`) outrank existing code
+Architecture docs (`CLAUDE.md`, the rules, `docs/architecture.md`) outrank existing code
 where the two disagree. Given a bug report, fix it on its best reading without asking, and name any
 other defensible reading with the fix. Ask first only where no fix can start: the requirement
 contradicts itself or names a missing artifact. Fix a bug test-first: a failing test that

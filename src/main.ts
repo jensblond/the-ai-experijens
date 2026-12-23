@@ -37,10 +37,10 @@ const game = new Phaser.Game({
   pixelArt: true,
   backgroundColor: "#0b1118",
   scale: { mode: Phaser.Scale.NONE, zoom: Phaser.Scale.MAX_ZOOM, autoCenter: Phaser.Scale.CENTER_BOTH },
-  // Fixed 60 Hz step: interpolate drawing (examples/present/entities/wizard.ts and wizard/drawing.ts) or it judders at 120/144/59.94 Hz.
+  // Fixed 60 Hz step: interpolate drawing between steps, or it judders at 120/144/59.94 Hz.
   physics: { default: "arcade" },
   scene: GameScene,
 });
 addEventListener("resize", () => game.scale.setMaxZoom());
-// On window so your tests can read game state, as the example's tests read it there.
+// On window so your tests can read game state.
 Object.assign(window, { game });

@@ -1,22 +1,18 @@
 # Agentic Game Factory
 
-![The h&w workshop: the title screen of the example game](docs/title.png)
-
 You know this workshop from the hackers&wizards Christmas picture: here you walk through the door
 and build a small game of your own, together with Claude Code or Codex. The game is the occasion.
 What you practise is agentic engineering: plan first, build in small steps and let the agent check
 its own work.
 
-| You want                                 | Go to                                                                                                         |
-| ---------------------------------------- | ------------------------------------------------------------------------------------------------------------- |
-| to play the example right now            | [Play in the browser](https://hackersandwizards.github.io/agentic-game-factory/examples/present/), no install |
-| to build your own game                   | [Build](#build), which assumes no terminal experience                                                         |
-| to publish and show your game            | [Share](#share)                                                                                               |
-| a trailer for your game                  | [Make your own video](#make-your-own-video)                                                                   |
-| to know what runs on a commit and a push | [Check commands](docs/checks.md)                                                                              |
-| to read the rules for your agent         | [CLAUDE.md](CLAUDE.md), its [rules](.claude/rules/) and [skills](.claude/skills/)                             |
-
-[![Video: 18 seconds of the example](docs/gameplay.webp)](docs/gameplay.mp4)
+| You want                                 | Go to                                                                             |
+| ---------------------------------------- | --------------------------------------------------------------------------------- |
+| to play The AI ExperiJENS right now      | [Play in the browser](https://jensblond.github.io/the-ai-experijens/), no install |
+| to build your own game                   | [Build](#build), which assumes no terminal experience                             |
+| to publish and show your game            | [Share](#share)                                                                   |
+| a greeting video                         | [Make your own video](#make-your-own-video)                                       |
+| to know what runs on a commit and a push | [Check commands](docs/checks.md)                                                  |
+| to read the rules for your agent         | [CLAUDE.md](CLAUDE.md), its [rules](.claude/rules/) and [skills](.claude/skills/) |
 
 ## Build
 
@@ -47,8 +43,7 @@ bun run dev
 
 `bun run dev` keeps running and takes over that window. Open `http://localhost:5173` in your
 browser, Google Chrome is the recommended one: it lists the games, `/starter/` shows the starter your
-game begins as, a square, and `http://localhost:5173/examples/present/` the example to play, "Bring
-the present home". Open a second terminal, go to your folder with `cd my-game` and start your agent
+game begins as, a square. Open a second terminal, go to your folder with `cd my-game` and start your agent
 with `claude` or `codex`.
 
 On first start your agent asks whether it may use the `chrome-devtools` server: that is how it
@@ -82,10 +77,9 @@ Show your game online with #AgenticGameFactory, tag us or send it to us through
 
 ## Make your own video
 
-`/studio` (in Codex: "Start the studio skill") turns your game into a 26-second trailer, and on
-request makes a workshop picture like ours with a greeting video to go with it. The studio lives in
-`studio/` with its own `package.json`, so your game stays untouched. It also needs ffmpeg, and cwebp
-to rebuild the game art.
+`/studio` (in Codex: "Start the studio skill") makes a workshop picture like ours with a greeting
+video to go with it. The studio lives in
+`studio/` with its own `package.json`, so your game stays untouched. It also needs ffmpeg.
 
 A gift from [hackers&wizards](https://hackersandwizards.dev). MIT licence, see [LICENSE](LICENSE)
 and [CREDITS.md](CREDITS.md). To contribute, read [CONTRIBUTING.md](CONTRIBUTING.md). To report a

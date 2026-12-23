@@ -34,7 +34,7 @@ A side view, as in the adventure games of the early nineties: you walk left and 
 - Place: an old brick building. On the left an open-plan office with arched windows, desks and whiteboards; on the right a bar with a counter, shelves and warm lamps.
 - Palette: brick red `#8b3a2e`, mortar sand `#d9b382`, dusk blue `#1f2a44`, lamp amber `#f59e0b`, bar teal `#2fa39a`, night `#0b1118`.
 - Canvas: the 320x180 of `main.ts`, the scene 640 wide. Sprites are grids of characters drawn in code, the hero 32x48.
-- Mood: dusk, funny, a little swagger. Sound is code, as in the example (quest 17).
+- Mood: dusk, funny, a little swagger. Sound is code (quest 17).
 - Language: English. Every character is invented;
 - All art is drawn in code or own work. Nothing is taken from the reference games: no character, name, background or font.
 

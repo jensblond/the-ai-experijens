@@ -8,7 +8,7 @@ description: >-
 
 # Architecture principles
 
-How this game is cut, its limits and its import rules: `docs/example-architecture.md`. The
+How a game here is cut, its limits and its import rules: `docs/architecture.md`. The
 sections below are the general standard a design is measured against, most of it for systems
 larger than one game.
 

@@ -6,7 +6,7 @@
 //   --cover  also saves the canvas after the last step as the game's cover.webp, 640x360: its picture on the root page
 //   page  "/starter/" (the starter, default), "/examples/<game-name>/" (a game)
 //   step  wait:MS | KEY | KEY:MS | KEY+KEY:MS   (KEY is a Playwright key name: ArrowRight, Space, KeyR ...)
-// Example: bun .claude/skills/playtest/playtest.mjs /examples/present/ ArrowRight:600 Space wait:500
+// Example: bun .claude/skills/playtest/playtest.mjs /examples/<game-name>/ ArrowRight:600 Space wait:500
 import { mkdirSync, readdirSync, rmSync, writeFileSync } from "node:fs";
 import { chromium } from "@playwright/test";
 import { createServer } from "vite";

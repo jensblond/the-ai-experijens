@@ -33,8 +33,8 @@ boundaries. The fast suite uses seed 17401 and 64 cases per property. Stryker us
 Oxlint owns the general code rules. ESLint covers the remaining checks and checks that tests have
 bodies. The gate compares their effective rules for every source file. Stylelint checks CSS in every
 game page and the optional studio's HTML. Dependency Cruiser checks imports across the checkout,
-including cycles, imports from the starter into a game and from one game into another or the starter. The [example architecture](example-architecture.md)
-lists the size and complexity limits for the starter and examples, and the example's import rules.
+including cycles, imports from the starter into a game and from one game into another or the starter. [How a game is cut](architecture.md)
+lists the size and complexity limits for the starter and games, and the import rules.
 
 ## Where each check runs
 
@@ -50,7 +50,7 @@ are GitHub's.
 | Full check: `bun run check`              | Every push check, then all browser tests.                                                                                                                                                                                                                                                                                                                                                                                      | 373, the browser tests 371 of them  | Playing the game in Chrome takes six minutes, too long for a hook.                                          |
 | CI on a pull request: `check.yml`        | Every push check, the build and `bun run test:boot`. Not the other browser tests: GitHub's runner has no GPU, and 70 of the first 87 failed there.                                                                                                                                                                                                                                                                             | 31                                  | The checks that pass anywhere, on a machine that is not the author's.                                       |
 | CI on a push to `main`: `pages.yml`      | Build, `bun run test:boot`, then the publish to GitHub Pages.                                                                                                                                                                                                                                                                                                                                                                  | 45                                  | A page that does not start never replaces the public one.                                                   |
-| On demand                                | `bun run mutation` (40.69 for the example rules and gate scripts), `bun run explore` (up to 120), `bun run check:advisories`, `bun run check:links:external`.                                                                                                                                                                                                                                                                  | as listed                           | They need minutes or the network, and their result does not decide one change.                              |
+| On demand                                | `bun run mutation` (for The AI ExperiJENS's duel rules and the gate scripts; its score not yet measured), `bun run explore` (up to 120), `bun run check:advisories`, `bun run check:links:external`.                                                                                                                                                                                                                           | as listed                           | They need minutes or the network, and their result does not decide one change.                              |
 
 The hooks print which checks they skipped. A commit never runs the import rules: they run at push.
 
@@ -62,5 +62,4 @@ Mutation tests are a separate local command. Pass `--mutate` a file or a comma-s
 files to select what Stryker mutates.
 
 The optional studio has its own install and check.
-In `studio/`, `bun run check` builds the trailer inputs and checks the sample greeting and video
-compositions. You can build and share a game with the commands in the root folder.
+In `studio/`, `bun run check` checks the sample greeting and its composition. You can build and share a game with the commands in the root folder.

@@ -14,8 +14,7 @@ export default defineConfig({
     coverage: {
       provider: "v8",
       include: [
-        "examples/present/domain/**/*.ts",
-        "examples/present/ui/placement.ts",
+        "examples/the-ai-experijens/duel.ts",
         "scripts/changed.mjs",
         "scripts/dependencies.mjs",
         "scripts/locks.mjs",

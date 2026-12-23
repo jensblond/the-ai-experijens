@@ -18,7 +18,7 @@ identity committed:
 Bun 1.4.5 or newer is a prerequisite (README): install and add packages with `bun`, so `bun.lock` pins the versions.
 
 - `bun run dev`: dev server. `http://localhost:5173/examples/<game-name>/` is the person's game,
-  `/examples/present/` the example game, `/starter/` the starter, `/` the list of games.
+  `/starter/` the starter, `/` the list of games.
 - `bun run check`: installs from the lockfile, checks formatting, type-aware lint, styles, imports,
   TypeScript, links and dependency rules, runs every unit test, builds the game and plays it in the
   browser. Run it before every commit. What the commit and push hooks check, and every other check
@@ -38,11 +38,9 @@ including typescript-eslint.
 ## Layout
 
 - `starter/index.html` and `src/main.ts`: the starter, one scene with a square that moves.
-- `examples/present/`: "Bring the present home", a title scene and one-level platformer. Copy its
-  patterns into the person's game. The [architecture contract](docs/example-architecture.md) maps its layers
-  and modules, along with the limits and import rules they follow.
+- [How a game is cut](docs/architecture.md): the limits and import rules every game keeps.
 - `brand.json`: the one copy of h&w's colours, from the brand package at the version it names; its
-  `source` says why it is a copy. The example, the pages' CSS (`var(--night)`, injected by
+  `source` says why it is a copy. The pages' CSS (`var(--night)`, injected by
   `vite.config.ts`) and `studio/` (through `studio/scripts/brand.mjs`) read them from there; the
   game's own pixel palette stays in its files.
 - `examples/<game-name>/`: the person's game. `index.html` is its page and `main.ts` its entry.
@@ -52,17 +50,17 @@ including typescript-eslint.
   `CLAUDE.md`.
 - `tests/`: one spec per area; read the test titles.
 - Tests read game state from `window.game`, which every game's entry sets. `tests/game.ts`
-  holds what they share: opening the example, tapping, the autopilot.
-- `studio/`: optional, its own `package.json`: the HyperFrames trailer, the greeting video and workshop picture tools.
+  holds what they share: the `window` types and `shoot`, a shot of the canvas.
+- `studio/`: optional, its own `package.json`: the HyperFrames greeting video and workshop picture tools.
   Its scripts are POSIX `sh`: macOS, Linux or Git Bash on Windows.
   Its greeting mode personalises the greeting for any team or group. Beispiel GmbH is the fictional
   sample: real data lives outside the repo and renders with `--customers <dir>`. See the `studio` skill. Never import from it.
-- `.github/workflows/`: `pages.yml` builds, starts every page in Chrome and publishes `dist/` to GitHub
-  Pages on every push to `main`; `check.yml` runs the push checks and the boot test on a pull
+- `.github/workflows/`: `pages.yml` builds, starts every page in Chrome and publishes The AI
+  ExperiJENS alone, at the site root, to GitHub Pages on every push to `main`; `check.yml` runs the push checks and the boot test on a pull
   request.
 - Every `examples/*/index.html` is a page: built, shown on the root page as a tile, its `<title>` under its
   `cover.webp` (the `playtest` script's `--cover` saves one), started
-  by `tests/boot.spec.ts` and published.
+  by `tests/boot.spec.ts`.
 
 ## How to work
 
@@ -81,27 +79,26 @@ Load the `engineering` skill before changing code. Minimalism, on the ladder of
 
 - What the current quest does not need becomes a later quest in `GAME.md`. The dependency and
   platform rungs are Phaser first, then the browser and TypeScript.
-- Keep single-use settings as constants near the code. The
-  [architecture contract](docs/example-architecture.md#modules) describes when a game part needs a
-  class.
-- At a [code limit](docs/example-architecture.md#limits), split the file or function along a game concept without suppressing the lint rule.
+- Keep single-use settings as constants near the code. [Modules](docs/architecture.md#modules)
+  describes when a game part needs a class.
+- At a [code limit](docs/architecture.md#limits), split the file or function along a game concept without suppressing the lint rule.
 
 Frame budget, 60 fps or 16.7 ms per frame:
 
 - `update()` allocates nothing: no `new`, no object or array literals, no closures, no
   `map`/`filter`. Create vectors, arrays and objects in `create()` and reuse them.
-- Draw shapes once: bake Graphics into a texture at boot (`bake` in `examples/present/design/art.ts`) and
+- Draw shapes once: bake Graphics into a texture at boot (`bake` in `examples/the-ai-experijens/bake.ts`) and
   show sprites. Never redraw a Graphics object every frame.
 - Particles, bullets and enemies come from a pool: one particle emitter, or a Group with `maxSize`
   and `get()`.
-- Measure before optimising, with `tests/perf.spec.ts` (its header says what it measures and why);
-  copy it into the person's game for its page. Change one thing, measure again, keep the change only when the
+- Measure before optimising, with a game's `perf.spec.ts` (`examples/the-ai-experijens/perf.spec.ts`; its header says
+  what it measures and why); copy it into a new game for its page. Change one thing, measure again, keep the change only when the
   number improved.
 
 Correctness:
 
 - One Playwright test in the game's folder per rule that matters (win, lose, score, a door that opens). It reads state the
-  game exposes on `window`, as `tests/smoke.spec.ts` reads `window.game` in the example. Run a new
+  game exposes on `window`, as `examples/the-ai-experijens/cast.spec.ts` reads `window.game`. Run a new
   test once against code that breaks the rule and see it fail: a test that never failed proves
   nothing.
 
@@ -111,7 +108,7 @@ Security, since the game is a public web page:
   does (online leaderboard, accounts) is out of v1.
 - No `eval`, `new Function`, string `setTimeout` or `innerHTML` with data.
 - Everything the game runs ships in `dist/`: no script, font or analytics loaded from another site
-  at runtime. Install it as a package and bundle it, as the example does with its font.
+  at runtime. Install it as a package and bundle it, as The AI ExperiJENS does with its font.
 - Dependencies stay pinned to exact versions: add one with `bun add --exact`,
   and only after the person agrees. Run `bun run check:advisories` to look up known vulnerabilities
   in the public package registry on demand.
@@ -135,13 +132,10 @@ sessions, and `agent-feedback` after a correction and before writing a skill or 
 
 ## Art and sound
 
-- Pixel art: the example's canvas is 1920x1080, `Scale.FIT`, `smoothPixelArt: true`; its level
-  camera draws a 960x540 art grid at zoom 2 (`systems/camera.ts`), a second camera the HUD on the
-  same grid (`ui/bands.ts`), and the title its 320x180 grid at zoom 6 (`shell/title/workshop.ts`). Text and the code icons keep
-  the 320x180 layout, 3 art pixels per font pixel.
-- The example's art is generated and built into lossless WebP files next to the code (`examples/present/assets/`,
-  made by the `studio` skill); small sprites are code, a grid of characters each, drawn to a texture
-  at boot (`bake` in `examples/present/design/art.ts`). Sound is code (`examples/present/systems/sound.ts`).
+- Pixel art: The AI ExperiJENS draws a 320x180 canvas with `pixelArt: true`, zoomed to the window
+  by whole steps (`Scale.MAX_ZOOM`).
+- Sprites are code, a grid of characters each, drawn to a texture at boot (`bake` in
+  `examples/the-ai-experijens/bake.ts`). Sound is code (`examples/the-ai-experijens/sound.ts`).
 - Assets are drawn in code, made by the person (or their child), or downloaded as below. Reference
   games give mechanics, never art, characters or names.
 - To use an image or sound file in the person's game: put it in the game's `assets/`, import it and

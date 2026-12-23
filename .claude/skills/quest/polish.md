@@ -1,9 +1,7 @@
 # Polish
 
 For a quest that makes the shared game look and feel better. One technique per quest, judged on a
-before and after screenshot of the same scene. The person's canvas is set in the game's `main.ts`; the
-example's canvas and art grid are in `CLAUDE.md` ("Art and sound") and
-`.claude/rules/high-resolution.md`.
+before and after screenshot of the same scene. The person's canvas is set in the game's `main.ts`.
 
 ## One grid
 

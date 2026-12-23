@@ -9,8 +9,6 @@ studio/node_modules/
 studio/renders/
 studio/*/.hyperframes/
 studio/*/assets/vendor/
-studio/trailer/assets/clip.mp4
-studio/trailer/assets/title.png
 studio/greeting/customer
 # a real customer's files stay out of the repo; only the sample is tracked
 studio/greeting/customers/*

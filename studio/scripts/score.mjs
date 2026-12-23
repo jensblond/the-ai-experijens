@@ -1,6 +1,5 @@
 // The film's sound, written as code: a chiptune arrangement of Deck the Halls (traditional Welsh
-// melody, public domain), the same tune and voices as the game's music loop
-// (examples/present/systems/sound.ts), plus effects on visible actions. Writes
+// melody, public domain), plus effects on visible actions. Writes
 // greeting/assets/audio/score.wav for one customer, since the quest ticks follow its quest log.
 // The cue times mirror greeting/index.html (DUR, CUTS, the map walk, the callout, BOSS,
 // PRESS_AT, DISSOLVE): change both together. Written at its mix levels, unnormalised:

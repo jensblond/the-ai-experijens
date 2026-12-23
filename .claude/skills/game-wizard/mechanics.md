@@ -3,21 +3,16 @@
 Per mechanic: what it is, a reference game, the rules that make it feel good, a size, and where this
 kit hooks it in when the place is not obvious. Sizes are judgement, not measurement: **S** under an
 hour with an agent, **M** one evening, **L** more than one evening, so split it into quests that
-each stay playable. Copy a chosen entry's rules and source into its quest line in `GAME.md`, and its hook where the
-game shares the example's code.
+each stay playable. Copy a chosen entry's rules and source into its quest line in `GAME.md`, and its hook.
 
 Contents: Platformer · Metroidvania · Puzzle · RPG · Other genres · Any genre · Sources
 
 ## Platformer
 
-The example is one: `examples/present/entities/wizard/feel.ts` holds the feel numbers (`FEEL`, every pixel value
-scaled by `GRID_SCALE`), `levels/night-forest/map.txt` the layout, `systems/camera.ts` the view, `entities/pickups.ts` pickups and `domain/run.ts` checkpoints.
-
-- **Dash** (S, example has it) · Celeste. A short burst straight ahead in the facing direction, once per
+- **Dash** (S) · Celeste. A short burst straight ahead in the facing direction, once per
   time in the air. Landing or a kill refills it, and leaving the ground after a ground dash refills it
   once; show readiness on the character (Madeline's hair changes colour) [Celeste]; a
-  dash clipping a ledge corner pops up onto it [Forgiveness]. Hook: `dash()` in `entities/wizard.ts`, the staff dimming in `entities/wizard/drawing.ts`,
-  and `squished()` in `levels/reactions.ts`, which refills the dash.
+  dash clipping a ledge corner pops up onto it [Forgiveness].
 - **Wall jump and slide** (S) · Celeste. Wall jumps work from 2 px off the wall at 320x180, so the
   window is wider than the wall; pressing away just after an upward jump still counts
   [Forgiveness]. Hook: probe with the `solid` callback the player already has, no physics query.
@@ -27,17 +22,15 @@ scaled by `GRID_SCALE`), `levels/night-forest/map.txt` the layout, `systems/came
 - **One-way or auto-scroll camera** (M) · Super Mario Bros. The camera only advances; never turning
   back forces decisions [GamesBeat]. Speed the camera up from about 25 % off centre to avoid a jump
   [Keren]. A wall pinning you against the advancing edge kills: telegraph it early. Hook:
-  `draw()` in `systems/camera.ts`, clamp `cam.scrollX` so it only grows.
+  clamp `cam.scrollX` so it only grows.
 - **Moving and crumbling platforms** (M) · Super Mario. A falling platform cracks, drops, vanishes
   and returns in place [MarioFalling]; keep a platform's momentum a few frames after it stops
-  [Forgiveness]. Hook: drive moving ones by velocity (an immovable body carries its rider); the
-  example's `Terrain.solidAt` in `domain/terrain.ts` reads only the map text, so moving solids need their own check.
-- **Collectibles and secrets** (S, example has it) · Celeste strawberries. A berry counts only once
+  [Forgiveness]. Hook: drive moving ones by velocity (an immovable body carries its rider).
+- **Collectibles and secrets** (S) · Celeste strawberries. A berry counts only once
   you land safely and returns if you die first; put them off the main path [CelesteFirst]. The
-  deeper a secret is buried, the more interesting it gets [AnimalWell]. Hook: copy `collect()` in
-  `domain/run.ts`. The pickups are built in `entities/pickups.ts` (`o` and `*` in `map.txt`).
-- **Checkpoints** (S, example has it) · Celeste. Respawn near instantly, never repeat a cleared
-  section [CelesteFirst]. Hook: copy `pass()` and `hurt()` in `domain/run.ts` and their handlers in `levels/reactions.ts`; put one before each hard part.
+  deeper a secret is buried, the more interesting it gets [AnimalWell].
+- **Checkpoints** (S) · Celeste. Respawn near instantly, never repeat a cleared
+  section [CelesteFirst]. Put one before each hard part.
 - **Boss with patterns** (L) · Castlevania. A fixed, learnable pattern with cool-downs between
   attacks that leave it open [Bosses]; signal each attack the same way all fight. Split: walks and
   telegraphs; one attack hurts; a second phase; a health bar. Expose `state` and `hp` for tests.
@@ -98,8 +91,7 @@ A v1 is one fight against one enemy.
   sword a small hitbox alive only during the swing, a door slides the view to the next room
   [CS50Zelda].
 - **Rhythm** (M) · Crypt of the NecroDancer. Take time from `AudioContext.currentTime`, never
-  from frame times or timers [AudioClock]; each note resolves once, so ignore key repeats. Hook:
-  `examples/present/systems/sound.ts` already schedules on one `AudioContext`.
+  from frame times or timers [AudioClock]; each note resolves once, so ignore key repeats.
 - **Roguelite rooms** (L) · The Binding of Isaac. Generate a floor plan on a small grid, then fill
   each room from handmade layouts, the boss in a dead end far from the start [Isaac]; death moves you
   forward with something kept [Hades]. Seed the generator so a test can replay a plan.
@@ -109,21 +101,18 @@ A v1 is one fight against one enemy.
 
 ## Any genre
 
-- **Score and rank** (S, example has it). Kills chained before landing count more, the win adds
+- **Score and rank** (S). Kills chained before landing count more, the win adds
   what the run collected and shows a letter rank, and the best score is kept like the best time.
-  Hook: `POINTS` and `rank()` in `examples/present/domain/score.ts`, `arrive()` in `examples/present/domain/run.ts`.
-- **Save and load** (S). `localStorage` throws where storage is blocked [MDNStorage]: copy the
-  `muted` pattern in `examples/present/systems/sound.ts`, one key, compared to `"1"`, `try`/`catch`.
+- **Save and load** (S). `localStorage` throws where storage is blocked [MDNStorage]: one key,
+  compared to `"1"`, read and written in `try`/`catch`.
 - **Assist options** (S each) · Celeste, The Lost Crown. Game speed, invincibility, wider timing
   windows, shake off, high contrast [GAGCeleste] [PoPAccess]. Hook: Arcade's
   `physics.world.timeScale` is inverted (2 is half speed) while `time` and `tweens` are not.
-- **Touch controls** (S, example has it). Large, well spaced [GAGBasic]; a floating stick where the
-  thumb lands on the left half [Joystick]. Hook: copy `Touch.add()` from `ui/touch.ts` and `Bands.ui()` from `ui/bands.ts`,
-  with the `#pad`, `#above` and `#below` elements and their CSS from `examples/present/index.html`,
-  which they look up; buttons write into the wizard's `pad` (`setPad()` in `entities/wizard.ts`), which his step reads beside the keys.
+- **Touch controls** (S). Large, well spaced [GAGBasic]; a floating stick where the
+  thumb lands on the left half [Joystick].
 - **Tiled levels** (M). Draw in the free Tiled editor; object layers carry spawns and triggers
-  [PhaserObjectLayer]. Only when the person wants to draw: `map.txt` is enough for one level.
-- **Scene transitions** (S, example has it). Copy `flyIntoDoor()` from `shell/title/door.ts`; overlays use
+  [PhaserObjectLayer]. Only when the person wants to draw: a text map is enough for one level.
+- **Scene transitions** (S). Overlays use
   `scene.launch` and `scene.pause`, never a restart.
 
 ## Sources

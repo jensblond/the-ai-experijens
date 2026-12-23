@@ -1,10 +1,10 @@
 import { expect, test, type Page } from "@playwright/test";
 import { certificate, start } from "./play";
 
-// Frame-time probe for this page, after tests/perf.spec.ts, whose header says what it measures and why. The hero
+// Frame-time probe for this page. The hero
 // walks from the open space into the kitchen, so the whole ground floor scrolls past. Phaser's work, from its prestep to its
 // postrender event, must fit one 60 fps frame of 16.7 ms. The wall clock between animation frames cannot be under
-// that: the screen asks for a frame every 16.7 ms, so there only a dropped frame fails, as in the example's probe.
+// that: the screen asks for a frame every 16.7 ms, so there only a dropped frame fails.
 
 interface Probed {
   events: { on(name: string, handler: () => void): void; off(name: string, handler: () => void): void };

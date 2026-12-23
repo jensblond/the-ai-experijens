@@ -56,12 +56,6 @@
       }
     },
     {
-      "files": ["examples/present/domain/**/*.{ts,js,mjs}", "examples/present/ui/placement.ts"],
-      "rules": {
-        "no-restricted-globals": ["error", "document", "window", "navigator", "localStorage", "Phaser"]
-      }
-    },
-    {
       "files": ["src/**/*.{ts,js,mjs}", "examples/**/*.{ts,js,mjs}"],
       "rules": {
         "max-lines": [

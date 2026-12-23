@@ -27,19 +27,6 @@ export default [
     },
   },
   {
-    // Oxlint's no-restricted-globals stops Phaser as a value. As a type the namespace needs no import, so this stops it.
-    files: ["examples/present/domain/**/*.ts", "examples/present/ui/placement.ts"],
-    rules: {
-      "no-restricted-syntax": [
-        "error",
-        {
-          selector: "TSQualifiedName > Identifier.left[name='Phaser']",
-          message: "Keep Phaser out of the rules: take a plain shape instead.",
-        },
-      ],
-    },
-  },
-  {
     files: ["**/*.{test,spec}.{js,mjs,ts}", "tests/**/*.{ts,js}", "unit/**/*.{ts,mjs}"],
     rules: { "no-restricted-syntax": ["error", ...testSyntax] },
   },
